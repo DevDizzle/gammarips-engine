@@ -1,5 +1,5 @@
-# GammaRips — Google Ads keywords (UPDATED 2026-11-18 with live GSC query signals)
-# Campaign: Search only | US only | Maximize Clicks + max-CPC cap | $20/day
+# GammaRips — Google Ads keywords (UPDATED 2026-11-24 for Phase 1 $10/day ramp -> Phase 2 $20/day)
+# Campaign: Search only | US only | Maximize Clicks + max-CPC cap | Phase 1: $10/day ($300/mo)
 # Fork chosen by owner: MCP-DIRECT primary -> /developers & /pricing.
 # Match types: [exact] for high-intent MCP/agentic terms; "phrase" for builder data terms.
 # NO broad match (broad + click-bid + small budget = waste).
@@ -44,3 +44,23 @@
 [gammarips]
 [gammarips mcp]
 "gamma rips"
+
+# ------------------------------------------------------------------------------
+# AG4 — CUSTOM TRADING AGENT BUILDER ($1,000 FIXED SCOPE) -> https://gammarips.com/build
+# Primary commercial-intent track (~60% of Search clicks). Pure work-for-hire
+# Python/AI bot engineering across stocks, 2x/inverse ETFs, and options.
+# Zero Google "trading signals" policy exposure (software engineering offer).
+# ------------------------------------------------------------------------------
+[custom trading bot developer]
+[hire trading bot developer]
+[build ai trading agent]
+[python trading bot developer]
+[algo trading developer for hire]
+[alpaca trading bot developer]
+[automated trading bot developer]
+"custom trading bot"
+"hire someone to build trading bot"
+"build automated trading system"
+"automate stock trading strategy"
+"automate options trading strategy"
+"ai trading agent development"
