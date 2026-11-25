@@ -1,0 +1,125 @@
+# GammaRips — Reddit Ads Native Promoted Post Copy Pack (Phase 1: $250/mo, $8/day)
+# UPDATED 2026-11-25: Plain-English, multi-instrument voice synced with live gammarips.com.
+# Zero internal jargon ("Combo A", "RV/IV", "MFE/MAE"). Zero hype. Zero em dashes.
+#
+# CAMPAIGN STRUCTURE (Phase 1 = $8/day, US only, Traffic / Conversions):
+# - Ad Group A (70% = $5.50/day): Custom AI Trading Agent Build + /xtrader engineering proof
+#     Subreddits: r/algotrading, r/options, r/Daytrading, r/SideProject, r/quant
+# - Ad Group B (30% = $2.50/day): Free MCP Market Data for Claude, ChatGPT, Cursor & Codex
+#     Subreddits: r/ClaudeAI, r/Cursor, r/mcp, r/ChatGPTPro, r/LocalLLaMA
+#
+# COMPLIANCE: Pure work-for-hire Python engineering and read-only educational market data.
+# Leave comments ON only if you plan to answer engineering questions within 12 hours;
+# otherwise start with comments OFF during Phase 1 validation.
+#
+# ==============================================================================
+# AD GROUP A — CUSTOM TRADING AGENT BUILD & LIVE AGENT LOG ($5.50/day)
+# ==============================================================================
+
+## Creative A1 — Engineering Proof -> /xtrader (Cold TOFU Winner for r/algotrading, r/options)
+HEADLINE (<=300 chars; sweet spot 80-140 chars):
+We put an autonomous Gemini trading agent on a live public log (2x single-stock ETFs vs options). Every trade, stop, and cash day is visible.
+
+BODY / CARD DESCRIPTION:
+Most AI trading demos hide the messy execution layer: market-order slippage, duplicate buys after a restart, and holding thin options into surprise earnings.
+
+We built our own unattended Python agent with hard guardrails (limit orders only, fill-based stops, restart-safe state files, automatic flat-by-close) and published every single decision online, including the days it stays in cash.
+
+Inspect the live log free. If you have your own written rules for stocks, 2x/inverse ETFs, or options, we also engineer and deploy custom Python trading bots in 5 business days for $1,000 flat (delivered in Paper Mode to your private GitHub repo).
+
+Software engineering and educational data only. Not investment advice.
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/xtrader?utm_source=reddit&utm_medium=paid_social&utm_campaign=p1_build_tofu&utm_content=a1_xtrader_log
+
+CREATIVE ASSET:
+Latest 1080x1080 card from https://gammarips.com/api/xtrader/card?slot=eod (or 1200x628 screenshot of /xtrader dual-book table).
+
+--------------------------------------------------------------------------------
+
+## Creative A2 — Direct Fixed-Scope Build Offer -> /build (High-Intent for r/algotrading, r/Daytrading, r/SideProject)
+HEADLINE:
+Have written trading rules for stocks, 2x ETFs, or options? Fixed-scope custom Python trading bot in 5 business days ($1,000 flat, you own the code).
+
+BODY / CARD DESCRIPTION:
+You bring the written entry, sizing, stop, and exit rules. We handle the boring, breakable plumbing:
+
+- Clean Python 3.12 code delivered to your private GitHub repo (100% yours)
+- Limit orders only, hard stop-losses, duplicate-order protection, and flat-by-close rails
+- Works with Alpaca, Robinhood MCP, Tradier, or Interactive Brokers
+- Connects to GammaRips MCP or your own market data feed
+- Ships in Paper Mode first so you verify every order before going live
+
+Submit your rules for a free 24-hour feasibility check. Optional $50/mo Agent Care for API/SDK break-fix after delivery.
+
+Work-for-hire software engineering only. Not investment advice.
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/build?utm_source=reddit&utm_medium=paid_social&utm_campaign=p1_build_direct&utm_content=a2_fixed_scope_1k
+
+CREATIVE ASSET:
+Clean dark-mode 1200x628 card: "Bring Your Rules -> Safety-Hardened Python Trading Bot in 5 Days ($1,000 Flat | Paper-First | Your Repo)".
+
+# ==============================================================================
+# AD GROUP B — FREE MCP MARKET & OPTIONS-FLOW DATA FOR AI AGENTS ($2.50/day)
+# ==============================================================================
+
+## Creative B1 — Developer MCP Hook -> /developers (r/ClaudeAI, r/Cursor, r/mcp, r/ChatGPTPro)
+HEADLINE:
+Connect Claude, ChatGPT, Cursor, or Codex to nightly US stock, 2x ETF & options-flow data over MCP in 60 seconds (free tier, no card needed).
+
+BODY / CARD DESCRIPTION:
+General web search gives AI assistants stale quotes, dead strikes, and zero opening liquidity context.
+
+GammaRips is a read-only MCP server (9 tools over Streamable HTTP) that gives your AI:
+- Pre-filtered nightly setups across the 100 most liquid US stocks (mapped to 1x shares, 2x/inverse single-stock ETFs, and liquid options)
+- Live 10-minute morning liquidity updates and earnings-date checks
+- 3-day historical move data and price replay for sizing entries and stops
+
+Test 3 live daily setups free with zero signup:
+claude mcp add --transport http gammarips https://mcp.gammarips.com/mcp
+
+Full 40-50 setup pool is $29/mo or $299/yr (7-day free trial). Educational market data only. Not investment advice.
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/developers?utm_source=reddit&utm_medium=paid_social&utm_campaign=p1_mcp_tofu&utm_content=b1_connect_60s
+
+CREATIVE ASSET:
+Clean 1200x628 terminal/UI capture of ProductShowcase "Ask Your AI" tab showing a plain-English Claude prompt returning NVDA stock, NVDL 2x ETF, and call option specs.
+
+--------------------------------------------------------------------------------
+
+## Creative B2 — Problem-First AI Trading Bot Hook -> /developers (r/LocalLLaMA, r/ClaudeAI, r/algotrading)
+HEADLINE:
+Why most AI trading prompts hallucinate bad strikes: they lack opening liquidity, earnings checks, and structured options flow. Try our free MCP server.
+
+BODY / CARD DESCRIPTION:
+We open-sourced a 3-step agent starter kit and put a free 3-setup daily preview behind a standard read-only MCP endpoint (works with Claude Desktop, Claude Code, ChatGPT, Cursor, and Codex).
+
+Every setup returns mapped execution vehicles (underlying stock, liquid 2x/inverse single-stock ETFs, and liquid option contract), live 10-minute morning liquidity, and 3-day historical price moves so your agent sizes risk from real numbers instead of web-search guesses.
+
+Try the free preview right now or start a 7-day Pro trial ($299/yr or $29/mo). Data only, not investment advice.
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/developers?utm_source=reddit&utm_medium=paid_social&utm_campaign=p1_mcp_tofu&utm_content=b2_stop_guessing
+
+# ==============================================================================
+# AD GROUP C — WARM 30-DAY REDDIT RETARGETING (Enable once Pixel audience >= 1,000)
+# ==============================================================================
+
+## Creative R1 — Dual-Path Retargeting -> /pricing
+HEADLINE:
+Still wiring market data into your AI agent? Start a 7-day free trial of GammaRips Pro MCP ($299/yr or $29/mo), or let us build your bot for $1,000.
+
+BODY / CARD DESCRIPTION:
+Unlock all 40-50 daily liquid setups across US stocks, 2x/inverse ETFs, and options, plus 10-minute intraday liquidity checks, earnings alerts, and 3-day move history across all 9 MCP tools. Cancel anytime from your account page before day 7 at $0.
+
+Prefer not to code it yourself? Check gammarips.com/build for our 5-day fixed-scope Python bot build. Educational data and software only.
+
+CTA BUTTON: Sign Up
+DESTINATION URL:
+https://gammarips.com/pricing?utm_source=reddit&utm_medium=paid_retarget&utm_campaign=p1_retarget&utm_content=r1_dual_path

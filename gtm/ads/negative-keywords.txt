@@ -1,9 +1,14 @@
 # GammaRips — Google Ads NEGATIVE keywords (campaign-level)
-# Paste into Tools -> Shared library -> Negative keyword lists, attach to the campaign.
-# Two jobs: (1) keep the retail-gambler universe out (wrong buyer + policy landmines),
-# (2) protect the "data-not-advice / no signals" compliance posture.
+# UPDATED 2026-11-25: Removed "trading bot" and "robinhood" from campaign-level
+# negatives (they blocked 100% of AG4 Custom Agent Build keywords!). If you want
+# to keep bot-builder queries off AG1/AG2 (MCP-only), add "trading bot" as an
+# AD-GROUP-LEVEL negative on AG1/AG2 only — NEVER at campaign level.
 #
-# NOTE on match: these are phrase-match negatives (block any query containing the phrase).
+# Paste into Tools -> Shared library -> Negative keyword lists, attach to campaign.
+# Two jobs: (1) keep retail-gambler traffic out (wrong buyer + policy landmines),
+# (2) protect the "educational data & work-for-hire software, not advice" posture.
+#
+# NOTE on match: phrase-match negatives (block any query containing the phrase).
 #
 # ---- Get-rich-quick / gambler intent (policy-prohibited + wrong buyer) ----
 "make money"
@@ -15,10 +20,8 @@
 "10x"
 "how to make money"
 "beat the market"
-"day trading"
 "penny stocks"
 "meme stock"
-"robinhood"
 "wsb"
 "wall street bets"
 "pump"
@@ -27,8 +30,9 @@
 "options to buy now"
 "should i buy"
 "stock picks"
+"best stocks to buy"
 
-# ---- Signals / alerts services (we are explicitly NOT this — hard compliance line) ----
+# ---- Signals / alerts services (hard compliance wall — we are NOT this) ----
 "trading signals"
 "options signals"
 "stock signals"
@@ -38,18 +42,18 @@
 "discord signals"
 "telegram signals"
 "copy trading"
+"trade alerts"
 
 # ---- Advice / broker / adviser intent we do not serve ----
 "financial advisor"
-"broker"
 "brokerage"
 "robo advisor"
 "investment advice"
 "stock tips"
 "options tips"
-"trading bot"
+"managed account"
 
-# ---- Wrong product / education / job seekers ----
+# ---- Wrong product / education / job seekers / free scraper hunters ----
 "course"
 "class"
 "tutorial"
@@ -65,11 +69,14 @@
 "internship"
 "definition"
 "meaning"
+"free download"
+"crack"
 
-# ---- DO NOT ADD as negatives (this IS the ICP) ----
-# options flow | unusual options | mcp | agent | agentic | api | data | quant | flow
+# ---- DO NOT ADD as campaign negatives (this IS the ICP across AG1-AG4) ----
+# trading bot | robinhood | alpaca | ibkr | tradier | options flow | unusual options
+# mcp | agent | agentic | api | data | quant | 2x etf | claude | chatgpt | cursor
 #
 # ---- WATCH, do not pre-negative ----
-# "free"  -> the keyless anon tier is the try-before-buy on-ramp; keep it for now,
-#            revisit at the day-10 Search-Terms scrub if it draws non-converters.
-# Competitor names (e.g. "unusual whales") -> high-intent ICP; leave them biddable.
+# "free"  -> the keyless anonymous tier is the try-before-buy on-ramp; keep for now,
+#            revisit at the Day-10 Search-Terms scrub if it draws non-converters.
+# Competitor names (e.g. "unusual whales") -> high-intent ICP; leave biddable.

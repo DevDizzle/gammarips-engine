@@ -1,54 +1,61 @@
-# GammaRips — Google Ads keywords (UPDATED 2026-11-24 for Phase 1 $10/day ramp -> Phase 2 $20/day)
+# GammaRips — Google Ads keywords (UPDATED 2026-11-25)
 # Campaign: Search only | US only | Maximize Clicks + max-CPC cap | Phase 1: $10/day ($300/mo)
-# Fork chosen by owner: MCP-DIRECT primary -> /developers & /pricing.
-# Match types: [exact] for high-intent MCP/agentic terms; "phrase" for builder data terms.
+# Dual-track structure synced with live plain-English site copy (stocks, 2x ETFs & options):
+#   - Track A (60% weight): AG4 Custom Trading Agent Build ($1,000 flat, 5 days) -> /build
+#   - Track B (40% weight): AG1/AG2 Pro MCP & Market Data ($299/yr or $29/mo, 7d trial) -> /developers
+# Match types: [exact] for highest-intent terms; "phrase" for tight builder queries.
 # NO broad match (broad + click-bid + small budget = waste).
 #
 # ------------------------------------------------------------------------------
-# AG1 — MCP / AGENTIC TRADING & QUANT RESEARCH  (Exact + Tight Phrase) -> https://gammarips.com/developers
-# Validated by live 28d GSC impressions: "top mcps for hedge funds" (143 impr),
-# "best mcp server to trading" (104 impr), "best mcps for investment research" (13 impr).
+# AG1 — MCP / AI AGENT MARKET DATA  (Exact + Tight Phrase) -> https://gammarips.com/developers
+# Backed by live 28d GSC demand: "best mcp server to trading", "top mcps for hedge funds",
+# "best mcps for investment research", and "how to build a trading bot with claude".
 # ------------------------------------------------------------------------------
 [mcp server for trading]
 [best mcp servers for trading]
+[best mcp server for finance]
+[trading mcp server]
 [top mcps for hedge funds]
 [best mcps for investment research]
+[mcp stock market data]
 [mcp options data]
 [options data mcp]
-[mcp stock market data]
 [mcp finance server]
 [agentic trading data]
 [claude mcp trading]
 [chatgpt mcp trading]
 [cursor mcp trading]
 "mcp server for stock trading"
+"mcp server for finance"
 "mcp server options"
+"claude trading bot"
 
 # ------------------------------------------------------------------------------
-# AG2 — OPTIONS DATA / FLOW API FOR BUILDERS  (Phrase)  ->  https://gammarips.com/developers
-# Technical data-buyers looking for structured options datasets & APIs for AI agents.
+# AG2 — MARKET & OPTIONS FLOW API FOR AI BUILDERS  (Phrase) -> https://gammarips.com/developers
+# Technical data-buyers building trading agents across stocks, 2x ETFs & options.
 # ------------------------------------------------------------------------------
 "options flow api"
 "options data api"
-"options dataset api"
 "unusual options activity api"
 "options order flow data"
+"stock and options flow api"
+"ai stock market data api"
+"market data for ai agents"
 "options data for ai agents"
-"ai agent options trading data"
 "unusual whales mcp"
 "alpaca mcp options"
 
 # ------------------------------------------------------------------------------
-# AG3 — BRAND  (Exact + Phrase)  ->  https://gammarips.com/
+# AG3 — BRAND  (Exact + Phrase) -> https://gammarips.com/
 # ------------------------------------------------------------------------------
 [gammarips]
 [gammarips mcp]
 "gamma rips"
 
 # ------------------------------------------------------------------------------
-# AG4 — CUSTOM TRADING AGENT BUILDER ($1,000 FIXED SCOPE) -> https://gammarips.com/build
-# Primary commercial-intent track (~60% of Search clicks). Pure work-for-hire
-# Python/AI bot engineering across stocks, 2x/inverse ETFs, and options.
+# AG4 — CUSTOM TRADING AGENT BUILD ($1,000 FIXED SCOPE) -> https://gammarips.com/build
+# Primary Day-1 cash engine (~60% of Search clicks). Pure work-for-hire Python/AI
+# trading bot engineering across stocks, 2x/inverse ETFs, and options.
 # Zero Google "trading signals" policy exposure (software engineering offer).
 # ------------------------------------------------------------------------------
 [custom trading bot developer]
@@ -57,10 +64,13 @@
 [python trading bot developer]
 [algo trading developer for hire]
 [alpaca trading bot developer]
+[robinhood trading bot developer]
 [automated trading bot developer]
+[ai trading bot developer]
 "custom trading bot"
 "hire someone to build trading bot"
 "build automated trading system"
 "automate stock trading strategy"
 "automate options trading strategy"
+"2x etf trading bot"
 "ai trading agent development"

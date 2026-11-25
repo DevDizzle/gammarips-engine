@@ -40,8 +40,8 @@ LIQUIDITY_TABLE = f"`{PROJECT_ID}.profit_scout.pool_liquidity_snapshot`"
 
 FREE_MCP_COMMAND = "claude mcp add --transport http gammarips https://mcp.gammarips.com/mcp"
 PRO_URL = "https://gammarips.com/pricing"
-PRO_DETAILS = "$29/mo founding price, 30-day free trial"
-DISCLAIMER_TEXT = "Educational only. Not investment advice."
+PRO_DETAILS = "$299/yr or $29/mo founding, 7-day free trial"
+DISCLAIMER_TEXT = "Educational market data only. Not investment advice."
 
 
 def get_bigquery_client(project: str = PROJECT_ID) -> bigquery.Client:
@@ -207,7 +207,7 @@ def generate_single_post(
     preview_items: list[dict[str, Any]], combo_a_count: int, total_count: int
 ) -> str:
     """Generate a crisp, compliance-clean standalone post for @GammaRips."""
-    pool_filter_str = f"Showing 3 of {combo_a_count} contracts passing today's Combo A filter (Mid >= $1.00, OI >= 500, Delta 0.22-0.48, DTE 10-45)"
+    pool_filter_str = f"Showing 3 of {combo_a_count} liquid US setups passing today's screen (mapped to stocks, 2x ETFs & options)"
 
     lines = [
         f"GammaRips Daily Free Preview: {pool_filter_str}.\n",
@@ -219,14 +219,14 @@ def generate_single_post(
         strike = f"${int(item['strike']) if item['strike'] == int(item['strike']) else item['strike']}"
         lines.append(
             f"${t} {exp} {strike}C ({item['dte']} DTE) | {item['contract']}\n"
-            f"  Delta: {item['delta']:.2f} | Mid: ${item['mid']:.2f} | Morning OI: {item['morning_oi']:,} | RV/IV: {item['rv_iv']}\n"
+            f"  Delta: {item['delta']:.2f} | Mid: ${item['mid']:.2f} | Morning OI: {item['morning_oi']:,} | Realized/Implied Vol: {item['rv_iv']}\n"
             f"  Catalyst: {item['headline']}\n"
         )
 
     lines.append(
-        f"Add the free MCP to your trading agent in 10s:\n"
+        f"Add the free MCP to your AI trading agent in 1 minute:\n"
         f"`{FREE_MCP_COMMAND}`\n\n"
-        f"Full daily pool & live intraday snapshots: {PRO_URL} ({PRO_DETAILS}).\n\n"
+        f"Full daily pool & 10-min morning liquidity updates: {PRO_URL} ({PRO_DETAILS}).\n\n"
         f"{DISCLAIMER_TEXT}"
     )
 
@@ -242,13 +242,13 @@ def generate_thread(
     # Post 1: Hook + Filter Context + Contract 1
     s1 = f"${int(c1['strike']) if c1['strike'] == int(c1['strike']) else c1['strike']}"
     post1 = (
-        f"Today's GammaRips Pool Preview.\n\n"
-        f"Showing 3 of {combo_a_count} contracts passing today's Combo A filter "
-        f"(Mid >= $1.00, OI >= 500, Delta 0.22-0.48, DTE 10-45).\n\n"
+        f"Today's GammaRips Daily Pool Preview.\n\n"
+        f"Showing 3 of {combo_a_count} liquid US setups passing today's nightly screen "
+        f"(tradeable as stocks, 2x ETFs, or options; Mid >= $1.00, OI >= 500).\n\n"
         f"1/3 Preview: ${c1['ticker']} {c1['expiry']} {s1}C ({c1['dte']} DTE)\n"
         f"- OCC: `{c1['contract']}`\n"
         f"- Delta: {c1['delta']:.2f} | Mid: ${c1['mid']:.2f}\n"
-        f"- Morning OI: {c1['morning_oi']:,} | RV/IV: {c1['rv_iv']}\n"
+        f"- Morning OI: {c1['morning_oi']:,} | Realized/Implied Vol: {c1['rv_iv']}\n"
         f"- Catalyst: {c1['headline']}"
     )
 
@@ -259,20 +259,20 @@ def generate_thread(
         f"2/3 Preview Continued:\n\n"
         f"${c2['ticker']} {c2['expiry']} {s2}C ({c2['dte']} DTE)\n"
         f"- OCC: `{c2['contract']}`\n"
-        f"- Delta: {c2['delta']:.2f} | Mid: ${c2['mid']:.2f} | Morning OI: {c2['morning_oi']:,} | RV/IV: {c2['rv_iv']}\n"
+        f"- Delta: {c2['delta']:.2f} | Mid: ${c2['mid']:.2f} | Morning OI: {c2['morning_oi']:,} | Vol Ratio: {c2['rv_iv']}\n"
         f"- Catalyst: {c2['headline']}\n\n"
         f"${c3['ticker']} {c3['expiry']} {s3}C ({c3['dte']} DTE)\n"
         f"- OCC: `{c3['contract']}`\n"
-        f"- Delta: {c3['delta']:.2f} | Mid: ${c3['mid']:.2f} | Morning OI: {c3['morning_oi']:,} | RV/IV: {c3['rv_iv']}\n"
+        f"- Delta: {c3['delta']:.2f} | Mid: ${c3['mid']:.2f} | Morning OI: {c3['morning_oi']:,} | Vol Ratio: {c3['rv_iv']}\n"
         f"- Catalyst: {c3['headline']}"
     )
 
     # Post 3: MCP Agent Access CTA + Pricing + Educational Disclaimer
     post3 = (
-        f"3/3 Connect your trading agent in 10 seconds:\n\n"
+        f"3/3 Connect your AI trading agent in 1 minute:\n\n"
         f"`{FREE_MCP_COMMAND}`\n\n"
-        f"Inspect today's 3 free preview contracts directly in Claude Code, Cursor, or Codex.\n\n"
-        f"Unlock the full filtered pool ({combo_a_count} contracts today) & 10-min liquidity updates at {PRO_URL} ({PRO_DETAILS}).\n\n"
+        f"Inspect today's 3 free preview setups (stocks, 2x ETFs & options) directly in Claude, ChatGPT, Cursor, or Codex.\n\n"
+        f"Unlock the full pool ({combo_a_count} setups today) & 10-min liquidity updates at {PRO_URL} ({PRO_DETAILS}).\n\n"
         f"{DISCLAIMER_TEXT}"
     )
 

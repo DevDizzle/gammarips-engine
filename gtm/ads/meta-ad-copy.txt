@@ -1,0 +1,146 @@
+# GammaRips — Meta (Instagram + Facebook) Paid Ads Copy Pack (Phase 1: $200/mo)
+# UPDATED 2026-11-25: Plain-English, multi-instrument voice synced with live gammarips.com.
+# Zero internal jargon ("Combo A", "RV/IV", "MFE/MAE"). Zero em dashes.
+#
+# META POLICY COMPLIANCE (CRITICAL):
+# - ZERO Personal Attributes violations: never say "Are you losing money trading?" or
+#   "Struggling to build a profitable bot?". Frame strictly around the software,
+#   engineering workflow, and public data log.
+# - ZERO return promises, win-rate claims, or "daily trading signals / picks".
+# - Register business category as Software / Market Data Analytics (NOT Special Ad Category).
+#
+# BUDGET SPLIT (Phase 1 = $200/mo total):
+# - Campaign 1 (Instagram TOFU Boost — $80/mo, ~$3/day):
+#     Auto-boost top daily 1080x1080 /api/xtrader/card posts -> /xtrader & /signals.
+#     Audience: US 24-55, Broad + interest stack (Algorithmic trading, Python, AI tools,
+#     Quantitative finance, Stock market analysis).
+# - Campaign 2 (Facebook + IG 30-Day Warm Retargeting — $120/mo, ~$4/day):
+#     Website Custom Audience (all visitors to /, /xtrader, /signals, /developers, /blog/*
+#     in last 30 days, excluding /account and paid converters) + IG/FB 30d engagers.
+#     Runs 2 rotating ads: Retarget 1 (/build $1,000) + Retarget 2 (/pricing 7-day trial).
+#
+# ==============================================================================
+# CAMPAIGN 1 — INSTAGRAM TOFU ($80/mo, ~$3/day)
+# ==============================================================================
+
+## IG-1 — Boosted Daily X-Trader Card -> /xtrader
+PRIMARY TEXT:
+Every morning at 10:05 ET, an autonomous Gemini AI trading agent reads GammaRips market data and evaluates liquid US stocks, 2x single-stock ETFs, and options.
+
+Every decision is logged publicly in real time: entries, hard stop-losses, limit fills, and the days the agent chooses to stay in cash.
+
+Inspect today's live agent log and see the exact safety rails running underneath (limit orders only, restart-safe state files, automatic flat-by-close).
+
+Educational market data and software log only. Not investment advice.
+
+HEADLINE (<=40 chars):
+Live AI Trading Agent Log (Public)
+
+DESCRIPTION (<=30 chars):
+2x ETFs vs Options Paper Log
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/xtrader?utm_source=instagram&utm_medium=paid_social&utm_campaign=p1_ig_tofu&utm_content=ig1_xtrader_card
+
+CREATIVE:
+Daily automated 1080x1080 PNG from https://gammarips.com/api/xtrader/card?slot=eod (or morning).
+
+--------------------------------------------------------------------------------
+
+## IG-2 — 3-Slide Engineering Carousel -> /build (Test in Week 2)
+SLIDE 1: "How a real unattended trading bot avoids bad fills" (Visual: Limit-only + Hard Stops + Flat-by-Close)
+SLIDE 2: "One overnight flow engine -> 3 ways to execute" (Visual: 1x US Stock / 2x Single-Stock ETF / Liquid Option)
+SLIDE 3: "Bring your rules. Shipped in 5 business days ($1,000 flat)." (Visual: Paper Mode first -> Your Private GitHub Repo)
+
+PRIMARY TEXT:
+Most trading scripts break the first week they meet live markets: slippage from naked market orders, double-buys after a server reboot, or missing stop-loss logic.
+
+GammaRips engineers fixed-scope custom Python trading bots around your written strategy rules for $1,000 flat:
+- Stocks, 2x/inverse single-stock ETFs, or single-leg options
+- Alpaca, Robinhood MCP, Tradier, or Interactive Brokers
+- Delivered in Paper Mode to your private GitHub repo in 5 business days
+- You own 100% of the source code and broker keys
+
+Submit your strategy summary for a free 24-hour feasibility check. Work-for-hire software engineering only. Not investment advice.
+
+HEADLINE:
+Custom Python Trading Bot ($1,000)
+
+DESCRIPTION:
+5-Day Build · Paper-First
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/build?utm_source=instagram&utm_medium=paid_social&utm_campaign=p1_ig_tofu&utm_content=ig2_build_carousel
+
+# ==============================================================================
+# CAMPAIGN 2 — FACEBOOK + IG 30-DAY WARM RETARGETING ($120/mo, ~$4/day)
+# ==============================================================================
+
+## RET-1 — High-Ticket Retargeting: Custom Agent Build -> /build
+PRIMARY TEXT:
+Checked out GammaRips recently and want your own trading rules automated without spending weekends debugging broker APIs?
+
+For $1,000 flat, we build and harden your Python trading agent in 5 business days:
+- Your written entry, sizing, stop, and exit rules (stocks, 2x/inverse ETFs, or options)
+- Limit orders only, fill-based hard stops, and duplicate-order protection
+- Works with GammaRips MCP or your own data feed
+- Delivered in Paper Mode to your private GitHub repo (you keep 100% of the code and keys)
+
+Request a free 24-hour feasibility check on gammarips.com/build. Optional $50/mo Agent Care after handoff. Software engineering only, not investment advice.
+
+HEADLINE:
+Your Trading Rules Coded in 5 Days
+
+DESCRIPTION:
+$1,000 Flat · Free 24h Scope Check
+
+CTA BUTTON: Learn More
+DESTINATION URL:
+https://gammarips.com/build?utm_source=meta&utm_medium=paid_retarget&utm_campaign=p1_meta_retarget&utm_content=ret1_custom_build
+
+--------------------------------------------------------------------------------
+
+## RET-2 — DIY SaaS Retargeting: Pro MCP 7-Day Free Trial -> /pricing
+PRIMARY TEXT:
+Give Claude, ChatGPT, Cursor, or Codex structured US market and options-flow data instead of stale web search.
+
+Start a 7-day free trial of GammaRips Pro MCP ($299/yr founding annual or $29/mo) to unlock:
+- All 40-50 nightly liquid setups mapped to stocks, 2x/inverse ETFs, and options
+- Live 10-minute morning liquidity updates and earnings-date checks
+- 3-day historical price moves and minute-by-minute replay across 9 read-only MCP tools
+- One-click browser sign-in (OAuth) or Bearer API key
+
+Cancel anytime from your account page before day 7 at $0. Educational market data only, not investment advice.
+
+HEADLINE:
+7-Day Free Trial: Trading Data MCP
+
+DESCRIPTION:
+$299/yr or $29/mo · Cancel Anytime
+
+CTA BUTTON: Start Free Trial
+DESTINATION URL:
+https://gammarips.com/pricing?utm_source=meta&utm_medium=paid_retarget&utm_campaign=p1_meta_retarget&utm_content=ret2_pro_mcp_trial
+
+# ==============================================================================
+# PHASE 2 ADD-ON — FACEBOOK INSTANT LEAD FORM ($150/mo, Unlock After Day 30 Gate)
+# ==============================================================================
+
+## LF-1 — Free 24-Hour Trading Bot Feasibility Check (Native FB Lead Form -> Firestore)
+PRIMARY TEXT:
+Planning an automated strategy for US stocks, 2x single-stock ETFs, or options? Get a free 24-hour engineering feasibility check on your written rules.
+
+We review your broker target (Alpaca, Robinhood, Tradier, IBKR), data feed, and risk rules and reply by email with whether it fits our $1,000 fixed-scope 5-day Python build. Zero sales calls required. Software engineering only, not investment advice.
+
+HEADLINE:
+Free 24h Trading Bot Scope Check
+
+LEAD FORM QUESTIONS:
+1. Full Name + Work/Personal Email (pre-filled)
+2. Target instrument (Multiple choice): US Stocks | 2x/Inverse Single-Stock ETFs | Options | Multiple
+3. Broker target (Multiple choice): Alpaca | Robinhood | Tradier | Interactive Brokers | Paper Only
+4. Brief rule summary (Short answer, optional)
+THANK-YOU SCREEN CTA:
+"Inspect Our Live Autonomous Agent Log" -> https://gammarips.com/xtrader?utm_source=facebook&utm_medium=lead_form&utm_campaign=p2_fb_leadform

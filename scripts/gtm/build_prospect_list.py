@@ -75,23 +75,23 @@ def craft_dm(name: str, login: str, source_repo: str) -> str:
     repo_short = source_repo.split("/")[-1]
 
     if "alpaca" in source_repo.lower():
-        s1 = f"Hi {disp_name}, noticed you're building with the Alpaca MCP server for automated trading - thought you might find pre-filtered overnight options flow and morning liquidity snapshots useful for your strategy stack."
-        s2 = f"You can plug GammaRips' free candidate pool directly into Claude Code or Cursor in 10 seconds: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, noticed you're building with the Alpaca MCP server for automated trading - thought you might find pre-filtered nightly US stock, 2x ETF, and options-flow data with live morning liquidity checks useful for your stack."
+        s2 = f"You can plug GammaRips' free 3-setup daily preview directly into Claude Code or Cursor in 1 minute: `{FREE_CMD}`."
     elif "whales" in source_repo.lower() or "flow" in source_repo.lower():
-        s1 = f"Hi {disp_name}, saw your work around {repo_short} - we built an overnight options edge engine that screens institutional flow and filters contracts by real tradeability and volatility edge (RV/IV)."
-        s2 = f"You can test today's free 3-contract preview directly in your agent via MCP: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, saw your work around {repo_short} - we built a nightly market and options-flow intelligence server for AI agents that screens liquid US setups (mapped to stocks, 2x ETFs, and options) with morning liquidity and volatility checks."
+        s2 = f"You can test today's free 3-setup preview directly in your agent via MCP: `{FREE_CMD}`."
     elif "tradingview" in source_repo.lower():
-        s1 = f"Hi {disp_name}, loved your work on {repo_short} - thought you'd appreciate having an overnight options candidate pool with morning liquidity snapshots directly in your Claude Code workflow."
-        s2 = f"You can plug in the free GammaRips MCP server in 10 seconds: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, loved your work on {repo_short} - thought you'd appreciate having nightly US stock, 2x ETF, and options-flow setups with live morning liquidity snapshots right inside your Claude or Cursor workflow."
+        s2 = f"You can plug in the free GammaRips MCP server in 1 minute: `{FREE_CMD}`."
     elif "zeus" in source_repo.lower() or "optra" in source_repo.lower() or "momentum" in source_repo.lower() or "algo" in source_repo.lower():
-        s1 = f"Hi {disp_name}, saw your work building {repo_short} - thought you might find our pre-filtered overnight options candidate pool and morning liquidity snapshots valuable for your execution models."
-        s2 = f"You can test today's free preview in Claude Code or Cursor in 10 seconds: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, saw your work building {repo_short} - thought you might find our pre-filtered nightly market and options-flow pool (mapped to stocks, 2x ETFs, and options) plus 10-min morning liquidity updates useful for your models."
+        s2 = f"You can test today's free preview in Claude Code or Cursor in 1 minute: `{FREE_CMD}`."
     elif "polymarket" in source_repo.lower() or "kalshi" in source_repo.lower() or "binance" in source_repo.lower():
-        s1 = f"Hi {disp_name}, saw your work on {repo_short} - thought you might find our structured, catalyst-grounded options signals valuable for multi-market agentic trading."
-        s2 = f"You can inspect today's free 3-contract preview in Claude Code or Cursor right now: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, saw your work on {repo_short} - thought you might find our structured, catalyst-grounded US stock, 2x ETF, and options-flow data valuable for multi-market AI trading agents."
+        s2 = f"You can inspect today's free 3-setup preview in Claude Code or Cursor right now: `{FREE_CMD}`."
     else:
-        s1 = f"Hi {disp_name}, saw your work with {repo_short} - thought you might find our pre-filtered overnight options candidate pool useful for your agentic finance workflows."
-        s2 = f"You can plug the free GammaRips MCP server into Claude or Cursor in 10 seconds: `{FREE_CMD}`."
+        s1 = f"Hi {disp_name}, saw your work with {repo_short} - thought you might find our pre-filtered nightly US market and options-flow pool (stocks, 2x ETFs, and options) useful for your AI trading workflows."
+        s2 = f"You can plug the free GammaRips MCP server into Claude or Cursor in 1 minute: `{FREE_CMD}`."
 
     return f"{s1} {s2}"
 

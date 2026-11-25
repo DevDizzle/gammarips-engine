@@ -1,11 +1,15 @@
-# GammaRips — Responsive Search Ad copy (drop-in for the Google Ads API / UI)
-# UPDATED 2026-11-24 for Combo A Dataset + $299/yr Annual & $29/mo Founding + 7-Day Trial + OAuth 2.1.
-# COMPLIANCE: describes DATA + TOOLS + WORKFLOW only. Never a return, win rate,
-# profit, "signal", or advice. Zero /scorecard references. Char counts verified
-# against Google limits (Headlines <=30, Descriptions <=90, Sitelinks <=25 / <=35, Callouts <=25).
+# GammaRips — Responsive Search Ad copy (drop-in for Google Ads API / UI)
+# UPDATED 2026-11-25: Plain-English, multi-instrument rewrite synced with the
+# live gammarips.com overhaul (zero internal lab jargon: no "Combo A", "RV/IV",
+# "MFE/MAE", "excursion surfaces", or "leakage wall" in ad copy).
+#
+# COMPLIANCE: Pure market data, MCP tooling, and work-for-hire Python software
+# engineering. Never promises returns, win rates, or trading signals.
+# Char limits verified programmatically: Headlines <=30, Descriptions <=90,
+# Sitelink text <=25, Sitelink desc <=35, Callouts <=25, Paths <=15.
 #
 # ==============================================================================
-# RSA #1  ->  AG1 (MCP category) + AG2 (options-data-for-builders)
+# RSA #1  ->  AG1 (MCP category) + AG2 (market & options flow API for builders)
 # Final URL: https://gammarips.com/developers
 # ==============================================================================
 
@@ -13,51 +17,51 @@ FINAL URL:
 https://gammarips.com/developers
 
 HEADLINES (15, <=30 chars):
-1.  Options Dataset for AI Agents
-2.  MCP Server for Trading Agents
+1.  MCP Server for Trading Agents
+2.  AI Data: Stocks, ETFs, Options
 3.  7-Day Free Trial · $299/yr
 4.  Claude, ChatGPT, Cursor, Codex
-5.  Stocks, 2x ETFs & Options Data
-6.  10-Min Intraday Liquidity
-7.  3-Day MFE/MAE Outcome History
-8.  Mid >= $1 · Open Interest 500+
-9.  Free 3-Contract MCP Preview
-10. OAuth 2.1 or Bearer API Key
-11. Point-in-Time, Leakage-Safe
-12. No Pick Endpoint — Pure Data
-13. RV/IV & Grounded Catalysts
-14. Open-Source Agent Harness
+5.  Nightly Options Flow & Vol
+6.  Live 10-Min Liquidity Checks
+7.  3-Day Historical Move Data
+8.  Try 3 Free Daily Setups Now
+9.  1-Click OAuth or API Key
+10. Built for AI Trading Bots
+11. Cut Noise & Bad Morning Fills
+12. Earnings Date Checks Included
+13. Open-Source Agent Starter Kit
+14. Pure Market Data, Not Picks
 15. Educational Data, Not Advice
 
 DESCRIPTIONS (4, <=90 chars):
-1. Options-flow & RV/IV intelligence for AI agents trading stocks, 2x ETFs, or options.
-2. Connect Claude, ChatGPT, Cursor or Codex via OAuth 2.1. 7-day trial, $299/yr or $29/mo.
-3. 10-min morning liquidity snapshots & 3-day excursion surfaces. Data only, not advice.
-4. Try today's 3-contract preview free on /mcp. No card, no API key. 9 read-only MCP tools.
+1. Nightly market & options-flow data for AI agents trading stocks, 2x ETFs, or options.
+2. Connect Claude, ChatGPT, Cursor or Codex in 1 minute. 7-day trial, $299/yr or $29/mo.
+3. Live 10-min morning liquidity, earnings checks & 3-day move history. Data, not advice.
+4. Try 3 daily setups free on /mcp. No credit card needed. 9 read-only tools over HTTP.
 
 DISPLAY PATH (<=15 each):
-Path 1: agent-data
-Path 2: mcp-server
+Path 1: trading-mcp
+Path 2: ai-agents
 
 BUSINESS NAME:
 GammaRips
 
 SITELINKS (6; unique text <=25, unique final URL, 2 desc lines <=35):
-1. Custom Agent Build · $1K | https://gammarips.com/build         | Fixed-scope Python bot in 5 days  | Stocks, 2x ETFs, or options
-2. Start 7-Day Free Trial   | https://gammarips.com/pricing       | $299/yr annual or $29/mo founding | Full Pro MCP from minute one
-3. MCP & API Reference      | https://gammarips.com/developers    | Connect Claude, ChatGPT, Cursor   | 9 read-only tools over HTTP
-4. 3-Contract Pool Preview  | https://gammarips.com/signals       | Browse today's free preview       | No account or API key needed
-5. X-Trader Live Agent Log  | https://gammarips.com/xtrader       | Daily Gemini 4 agent decisions    | Options vs 2x ETF paper benchmark
-6. Combo A Methodology      | https://gammarips.com/methodology   | Mid >= $1, OI >= 500, RV/IV       | Point-in-time leakage wall
+1. Custom Agent Build · $1K | https://gammarips.com/build       | Your rules coded in 5 days        | Stocks, 2x ETFs, or options
+2. Start 7-Day Free Trial   | https://gammarips.com/pricing     | $299/yr annual or $29/mo founding | Full 40-50 daily setups via MCP
+3. Connect Your AI (MCP)    | https://gammarips.com/developers  | Claude, ChatGPT, Cursor & Codex   | 9 read-only tools, OAuth or key
+4. Free Daily Pool Preview  | https://gammarips.com/signals     | Browse 3 live setups every day    | No account or credit card needed
+5. Live AI Agent Log        | https://gammarips.com/xtrader     | Watch our real autonomous agent   | 2x ETFs vs options paper log
+6. How Our Pipeline Works   | https://gammarips.com/how-it-works| Nightly scan + 05:30 ET checks    | Plain-English data methodology
 
 CALLOUTS (8, <=25 chars):
 1. 7-Day Free Trial
 2. $299/yr · Save $49/yr
-3. Free 3-Contract Preview
-4. OAuth 2.1 & API Keys
-5. 10-Min Liquidity Checks
-6. 3-Day Excursion Surfaces
-7. No Shared Pick Endpoint
+3. Stocks, 2x ETFs & Options
+4. 1-Click OAuth or API Key
+5. 10-Min Liquidity Updates
+6. 3-Day Historical Moves
+7. Pure Data, No Daily Picks
 8. Data Only, Not Advice
 
 # ==============================================================================
@@ -69,49 +73,49 @@ CALLOUTS (8, <=25 chars):
 FINAL URL:
 https://gammarips.com/
 
-HEADLINES (brand-forward; reuse others from RSA #1 to fill 15):
-1.  GammaRips Options Dataset
+HEADLINES (brand-forward; combine with RSA #1 headlines to fill 15):
+1.  GammaRips AI Trading Data
 2.  GammaRips MCP for AI Agents
-3.  7-Day Free Trial · $299/yr
-4.  Claude, ChatGPT & Cursor MCP
-5.  Free 3-Contract Pool Preview
+3.  Stocks, 2x ETFs & Options
+4.  7-Day Free Trial · $299/yr
+5.  $1,000 Custom Trading Bots
 
 DESCRIPTIONS (<=90):
-1. GammaRips nightly Combo A options dataset and 3-day excursion history for AI agents.
-2. Connect Claude, ChatGPT, Cursor or Codex over MCP. 7-day trial, $299/yr or $29/mo.
+1. GammaRips nightly market & options flow for AI agents across stocks, 2x ETFs & options.
+2. Connect Claude, ChatGPT or Cursor over MCP ($29/mo, 7d trial) or get a $1K custom build.
 
 # ==============================================================================
-# RSA #3  ->  AG4 (Custom Trading Agent Builder — $1,000 Fixed Scope)
+# RSA #3  ->  AG4 (Custom Trading Agent Build — $1,000 Fixed Scope)
 # Final URL: https://gammarips.com/build
 # COMPLIANCE: Pure work-for-hire Python/AI software engineering. Client owns
-# written strategy rules, repo, and broker keys. Paper-first handoff.
+# written strategy rules, private GitHub repo, and broker keys. Paper-first.
 # ==============================================================================
 
 FINAL URL:
 https://gammarips.com/build
 
 HEADLINES (15, <=30 chars):
-1.  Custom AI Trading Agent · $1K
-2.  Custom Trading Bot in 5 Days
+1.  Custom Trading Bot · $1,000
+2.  AI Trading Agent in 5 Days
 3.  Stocks, 2x ETFs, or Options
-4.  $1,000 Fixed-Scope Bot Build
+4.  Fixed-Scope Python Bot Build
 5.  Alpaca, Robinhood, IBKR Bots
 6.  You Own 100% of Code & Keys
 7.  Hard Stops & Limit Orders Only
-8.  Paper-First Safety Guardrails
+8.  No Double-Orders · Paper-First
 9.  Optional $50/mo Agent Care
-10. Python & AI Agent Engineering
-11. GammaRips MCP or Your Own Feed
-12. Inspect Our Live X-Trader Log
-13. Free 24-Hour Spec Feasibility
-14. Restart-Safe Order Ledger
+10. Bring Your Written Trade Rules
+11. Use Our MCP or Your Own Data
+12. Inspect Our Live AI Agent Log
+13. Free 24-Hour Feasibility Check
+14. Private GitHub Repo Delivery
 15. Software Only · Not Advice
 
 DESCRIPTIONS (4, <=90 chars):
-1. Bring your written rules. We engineer & deploy your trading bot in 5 days for $1,000 flat.
+1. Bring your written rules. We build & ship your Python trading bot in 5 days for $1,000.
 2. Stocks, 2x/inverse ETFs, or options on Alpaca, Robinhood, Tradier, or IBKR. Paper-first.
-3. Hard limit orders, fill-derived stops & idempotent state. You own 100% of code and keys.
-4. Connect GammaRips MCP or your own data. Optional $50/mo Care. Software only, not advice.
+3. Limit orders only, hard stops & duplicate-order guards. You own 100% of code and keys.
+4. Connect GammaRips MCP or your own feed. Optional $50/mo Care. Software only, not advice.
 
 DISPLAY PATH (<=15 each):
 Path 1: build-agent

@@ -75,12 +75,13 @@ flowchart TD
     ACT --> PAID
 ```
 
-### Automated 14-Day Mailgun MOFU Nurture Sequence (Phase 0 Build)
-- **Day 0 (Immediate):** Today's 3-contract Combo A preview + 10-second free MCP command (`claude mcp add --transport http gammarips https://mcp.gammarips.com/mcp`) + `/xtrader` live agent log.
-- **Day 2:** Microstructure proof (Catalyst Lab audit: `OI >= 500` lifts 5-minute open fills from `30.3%` to `50.1%`).
-- **Day 5:** Connect GammaRips to Claude, ChatGPT, Cursor, or Codex using the zero-bash `install.md` prompt + `gammarips-harness`.
-- **Day 9:** `rv_iv_ratio` and 3-day MFE/MAE excursion surfaces (`N = 5,575` contracts, `35.4%` vs `27.6%` baseline for MFE `>= +40%`).
-- **Day 13:** Full 40-50 contract pool + 10-minute intraday liquidity offer (7-day free trial, `$299/yr` annual founding rate or `$29/mo`).
+### Automated 14-Day Mailgun MOFU Nurture Sequence (Plain-English Multi-Instrument Rewrite — Synced 2026-11-25)
+- **Day 0 (Immediate):** Today's 3-setup free preview (mapped to stocks, 2x/inverse ETFs, and options) + 1-minute free MCP connect (`claude mcp add --transport http gammarips https://mcp.gammarips.com/mcp`) + `/xtrader` live autonomous agent log.
+- **Day 2:** Why most morning options orders fail: plain-English breakdown of our liquidity research (`OI >= 500` lifted 5-minute opening fills from `30.3%` to `50.1%`) and why clean book depth matters before your AI builds a trade plan.
+- **Day 5:** Connect GammaRips to Claude, ChatGPT, Cursor, or Codex with one zero-bash prompt (`install.md`) + our open-source starter kit (`gammarips-harness`), and see how one overnight scan maps cleanly to 1x stocks, 2x single-stock ETFs, or liquid options.
+- **Day 9:** How AI agents use realized-vs-implied volatility and 3-day historical move data (`N = 5,575` audited setups: `35.4%` vs `27.6%` baseline for `+40%` 3-day upside moves) to separate cheap volatility from crowded traps.
+- **Day 11 (Dual-Path Routing):** Want your own written strategy coded and deployed without wrestling broker APIs? Overview of our fixed-scope `$1,000` Custom Trading Agent Build (`/build`, delivered in Paper Mode in 5 business days, 100% your repo and keys).
+- **Day 13:** Ready for the full 40–50 daily setup pool + 10-minute morning liquidity updates? Start a 7-day free trial (`$299/yr` annual founding rate or `$29/mo`, cancel anytime in `/account`).
 
 ---
 
