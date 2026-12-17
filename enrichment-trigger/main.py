@@ -14,7 +14,9 @@ import json
 import logging
 import math
 import os
+import random
 import time
+import uuid
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -156,6 +158,15 @@ LIQ_OI_MIN = int(os.getenv("LIQ_OI_MIN", "1000"))
 NEWS_OUTPUT_PREFIX = "overnight-enrichment/news/"
 TECHNICALS_OUTPUT_PREFIX = "overnight-enrichment/technicals/"
 ENRICHED_SIGNALS_TABLE = f"{PROJECT_ID}.{DATASET}.overnight_signals_enriched"
+
+# Distributed per-scan_date run lease (Firestore) to prevent overlapping Cloud
+# Scheduler at-least-once deliveries from running concurrently and colliding on
+# the BigQuery swap transaction (observed 2026-12-17).
+ENRICH_LOCK_COLLECTION = "enrichment_locks"
+ENRICH_LOCK_TTL_SECONDS = int(os.getenv("ENRICH_LOCK_TTL_SECONDS", "900"))
+ENRICH_LOCK_WAIT_SECONDS = int(os.getenv("ENRICH_LOCK_WAIT_SECONDS", "300"))
+ENRICH_LOCK_POLL_SECONDS = float(os.getenv("ENRICH_LOCK_POLL_SECONDS", "5"))
+BQ_TXN_MAX_ATTEMPTS = int(os.getenv("BQ_TXN_MAX_ATTEMPTS", "3"))
 
 
 # =====================================================================
@@ -1960,13 +1971,16 @@ def write_enriched_signals(
 
         # 5) Atomic replace: DELETE this scan_date then INSERT from staging in one
         #    transaction (dedup). Any failure rolls back the DELETE -> rows survive.
+        #    Retry transient BigQuery "concurrent update" aborts (e.g. a concurrent
+        #    different-scan_date backfill or win-tracker MERGE) with jittered backoff.
         cols = ", ".join(f"`{f.name}`" for f in staging_fields)
-        bq_client.query(
+        swap_sql = (
             "BEGIN TRANSACTION;\n"
             f"DELETE FROM `{ENRICHED_SIGNALS_TABLE}` WHERE scan_date = '{scan_date}';\n"
             f"INSERT INTO `{ENRICHED_SIGNALS_TABLE}` ({cols}) SELECT {cols} FROM `{staging}`;\n"
             "COMMIT TRANSACTION;"
-        ).result()
+        )
+        _run_bq_swap_with_retry(bq_client, swap_sql, scan_date)
         logger.info(
             f"Atomically replaced scan_date={scan_date} in {ENRICHED_SIGNALS_TABLE} "
             f"with {len(rows)} enriched signals"
@@ -1977,6 +1991,31 @@ def write_enriched_signals(
             bq_client.query(f"DROP TABLE IF EXISTS `{staging}`").result()
         except Exception as e:  # noqa: BLE001 — cleanup must never mask the real result
             logger.warning(f"Enriched staging cleanup failed for {staging} (non-fatal): {e}")
+
+
+def _run_bq_swap_with_retry(
+    bq_client: bigquery.Client,
+    swap_sql: str,
+    scan_date: str,
+    max_attempts: int = BQ_TXN_MAX_ATTEMPTS,
+) -> None:
+    """Execute the atomic BigQuery swap, retrying transient concurrent-update aborts."""
+    from google.api_core.exceptions import BadRequest
+
+    attempts = max(1, max_attempts)
+    for attempt in range(1, attempts + 1):
+        try:
+            bq_client.query(swap_sql).result()
+            return
+        except BadRequest as exc:
+            if "concurrent update" not in str(exc).lower() or attempt >= attempts:
+                raise
+            delay = (2 ** attempt) + random.uniform(0.0, 1.0)
+            logger.warning(
+                f"BigQuery concurrent update on {ENRICHED_SIGNALS_TABLE} for "
+                f"{scan_date} (attempt {attempt}/{attempts}); retrying in {delay:.1f}s"
+            )
+            time.sleep(delay)
 
 
 # =====================================================================
@@ -2133,11 +2172,139 @@ def sync_to_firestore(signals: list[dict], technicals: dict, news_analysis: dict
     logger.info(f"Synced {count} signals + summary to Firestore for {report_date} (scan: {scan_date})")
 
 
+def _count_enriched_today(bq_client: bigquery.Client, scan_date: str) -> int:
+    """Count rows in overnight_signals_enriched for scan_date written today (UTC)."""
+    existing_q = f"""
+    SELECT COUNT(*) as cnt FROM `{ENRICHED_SIGNALS_TABLE}`
+    WHERE scan_date = '{scan_date}'
+      AND DATE(enriched_at) = '{date.today().isoformat()}'
+    """
+    return list(bq_client.query(existing_q).result())[0]["cnt"]
+
+
+def _try_acquire_enrichment_lease(
+    db,
+    scan_date: str,
+    run_id: str,
+    ttl_seconds: int = ENRICH_LOCK_TTL_SECONDS,
+) -> tuple[str, dict | None]:
+    """Attempt a single transactional lease acquire on enrichment_locks/{scan_date}.
+
+    Returns ``("acquired", None)`` when this caller owns the lease, or
+    ``("held", holder_doc)`` when another active (unexpired) run holds it.
+    """
+    from google.cloud import firestore
+
+    lock_ref = db.collection(ENRICH_LOCK_COLLECTION).document(scan_date)
+
+    @firestore.transactional
+    def _claim(txn):
+        now = datetime.now(timezone.utc)
+        snap = lock_ref.get(transaction=txn)
+        if snap.exists:
+            data = snap.to_dict() or {}
+            expires_at = data.get("expires_at")
+            if isinstance(expires_at, datetime):
+                if expires_at.tzinfo is None:
+                    expires_at = expires_at.replace(tzinfo=timezone.utc)
+                if expires_at > now and data.get("run_id") != run_id:
+                    return "held", data
+        txn.set(lock_ref, {
+            "run_id": run_id,
+            "scan_date": scan_date,
+            "acquired_at": now,
+            "expires_at": now + timedelta(seconds=ttl_seconds),
+            "updated_at": firestore.SERVER_TIMESTAMP,
+        })
+        return "acquired", None
+
+    return _claim(db.transaction())
+
+
+def _acquire_or_wait_enrichment_lease(
+    scan_date: str,
+    run_id: str,
+    ttl_seconds: int = ENRICH_LOCK_TTL_SECONDS,
+    wait_seconds: int = ENRICH_LOCK_WAIT_SECONDS,
+    poll_seconds: float = ENRICH_LOCK_POLL_SECONDS,
+    db=None,
+) -> tuple[str, dict | None, object]:
+    """Acquire the per-scan_date run lease, polling briefly if another run is active.
+
+    Prevents duplicate Cloud Scheduler deliveries or overlapping probes from
+    running concurrently, wasting LLM/Polygon calls, and aborting each other's
+    BigQuery swap transaction. Waiting instead of immediately returning 200 lets
+    a duplicate take over if the first run crashes before writing, and skips via
+    ``_count_enriched_today`` once the first run succeeds.
+
+    Fail-open on Firestore errors (returns ``"unavailable"``) so a transient
+    Firestore outage never blocks enrichment; the BigQuery swap retry still
+    guards the write.
+
+    OPERATOR: a lease auto-expires after ``ENRICH_LOCK_TTL_SECONDS`` (default
+    900s) and is released on normal exit/exception. To clear a stuck lease
+    manually, delete ``enrichment_locks/{scan_date}`` in Firestore.
+    """
+    try:
+        if db is None:
+            from google.cloud import firestore
+            db = firestore.Client(project=PROJECT_ID)
+
+        status, holder = _try_acquire_enrichment_lease(db, scan_date, run_id, ttl_seconds)
+        if status == "acquired" or wait_seconds <= 0:
+            return status, holder, db
+
+        holder_id = (holder or {}).get("run_id", "unknown")
+        acquired_at = (holder or {}).get("acquired_at")
+        age_str = "unknown"
+        if isinstance(acquired_at, datetime):
+            if acquired_at.tzinfo is None:
+                acquired_at = acquired_at.replace(tzinfo=timezone.utc)
+            age_str = f"{max(0.0, (datetime.now(timezone.utc) - acquired_at).total_seconds()):.0f}s"
+        logger.info(
+            f"Enrichment already in progress for {scan_date} "
+            f"(holder={holder_id}, age={age_str}); waiting up to {wait_seconds}s"
+        )
+
+        deadline = time.monotonic() + wait_seconds
+        while status == "held":
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            time.sleep(min(poll_seconds, remaining))
+            status, holder = _try_acquire_enrichment_lease(db, scan_date, run_id, ttl_seconds)
+
+        return status, holder, db
+    except Exception as exc:  # noqa: BLE001 — fail-open like signal-notifier
+        logger.error(f"Enrichment lease acquire failed (fail-open, proceeding): {exc}")
+        return "unavailable", None, db
+
+
+def _release_enrichment_lease(scan_date: str, run_id: str, db=None) -> None:
+    """Release enrichment_locks/{scan_date} only if this run_id still owns it."""
+    try:
+        from google.cloud import firestore
+
+        if db is None:
+            db = firestore.Client(project=PROJECT_ID)
+        lock_ref = db.collection(ENRICH_LOCK_COLLECTION).document(scan_date)
+
+        @firestore.transactional
+        def _release(txn):
+            snap = lock_ref.get(transaction=txn)
+            if snap.exists and (snap.to_dict() or {}).get("run_id") == run_id:
+                txn.delete(lock_ref)
+
+        _release(db.transaction())
+    except Exception as exc:  # noqa: BLE001 — cleanup must never mask run outcome
+        logger.warning(f"Enrichment lease release failed for {scan_date} (non-fatal): {exc}")
+
+
 # =====================================================================
 # CLOUD FUNCTION ENTRY POINT
 # =====================================================================
 
-@app.route("/", methods=["GET", "POST"])
+@app.route("/", methods=["POST"])
 def enrichment_trigger():
     """
     Main entry point. Call after overnight scanner completes.
@@ -2198,15 +2365,50 @@ def enrichment_trigger():
 
         # Guard: skip if already enriched TODAY for this scan_date
         # This allows Monday re-enrichment of Friday's scan (fresh technicals + weekend news)
-        existing_q = f"""
-        SELECT COUNT(*) as cnt FROM `{ENRICHED_SIGNALS_TABLE}`
-        WHERE scan_date = '{scan_date}'
-          AND DATE(enriched_at) = '{date.today().isoformat()}'
-        """
-        existing = list(bq_client.query(existing_q).result())[0]["cnt"]
+        existing = _count_enriched_today(bq_client, scan_date)
         if existing > 0:
             logger.info(f"Already {existing} enriched rows for {scan_date} enriched today. Skipping.")
             return jsonify({"status": "already_enriched", "scan_date": scan_date, "existing_rows": existing}), 200
+
+    # Serialize overlapping runs for the same scan_date (e.g. Cloud Scheduler
+    # at-least-once duplicate delivery while the first run is still in flight).
+    run_id = uuid.uuid4().hex
+    lease_status, holder, lease_db = _acquire_or_wait_enrichment_lease(scan_date, run_id)
+    if lease_status == "held":
+        holder_id = (holder or {}).get("run_id", "unknown")
+        http_code = 409 if force else 200
+        logger.warning(
+            f"Enrichment lease for {scan_date} still held by {holder_id} after "
+            f"{ENRICH_LOCK_WAIT_SECONDS}s; returning {http_code} already_running"
+        )
+        return jsonify({
+            "status": "already_running",
+            "scan_date": scan_date,
+            "holder": holder_id,
+        }), http_code
+
+    try:
+        if not force and lease_status == "acquired":
+            existing = _count_enriched_today(bq_client, scan_date)
+            if existing > 0:
+                logger.info(
+                    f"Already {existing} enriched rows for {scan_date} enriched today "
+                    f"(after acquiring lease). Skipping."
+                )
+                return jsonify({
+                    "status": "already_enriched",
+                    "scan_date": scan_date,
+                    "existing_rows": existing,
+                }), 200
+
+        return _run_enrichment_pipeline(bq_client, gcs_client, signals, scan_date)
+    finally:
+        if lease_status == "acquired":
+            _release_enrichment_lease(scan_date, run_id, db=lease_db)
+
+
+def _run_enrichment_pipeline(bq_client, gcs_client, signals: list[dict], scan_date: str):
+    """Execute steps 2-6 (flow context, grounding, technicals, BQ swap, Firestore sync)."""
 
     # Market-wide flow context is computed on the FULL scan (cheap, no LLM) BEFORE
     # the edge-rank cap, so regime / sector / bull-bear breadth reflect the whole
